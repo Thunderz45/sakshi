@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Sakshi 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink: #ff5e8e;
+    --gold: #ffd166;
+    --plum: #3a0d4d;
+    --rose: #ff8aa8;
+    --cream: #fff6ec;
+    --deep: #1c0626;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{
+    min-height:100vh;
+    font-family:'Poppins', sans-serif;
+    background: radial-gradient(circle at 20% 20%, #4a1455 0%, var(--deep) 55%, #0d0212 100%);
+    color: var(--cream);
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ---------- background ambience ---------- */
+  .bg-glow{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(circle at 15% 30%, rgba(255,94,142,0.18), transparent 40%),
+      radial-gradient(circle at 85% 70%, rgba(255,209,102,0.14), transparent 40%);
+    animation: glowShift 10s ease-in-out infinite alternate;
+  }
+  @keyframes glowShift{
+    0%{ opacity:0.7; } 100%{ opacity:1; }
+  }
+
+  .stage{
+    position:relative; z-index:5;
+    display:flex; flex-direction:column; align-items:center;
+    min-height:100vh;
+    padding: 60px 20px 80px;
+    text-align:center;
+  }
+
+  /* ---------- header ---------- */
+  .eyebrow{
+    letter-spacing: 4px;
+    text-transform:uppercase;
+    font-size: 0.78em;
+    font-weight:600;
+    color: var(--gold);
+    opacity:0.9;
+    margin-bottom: 14px;
+  }
+  .eyebrow::before, .eyebrow::after{
+    content:"✦";
+    margin: 0 10px;
+    color: var(--rose);
+  }
+
+  h1.name{
+    font-family:'Playfair Display', serif;
+    font-weight:900;
+    font-size: clamp(2.6rem, 9vw, 5.5rem);
+    line-height: 1.05;
+    background: linear-gradient(100deg, var(--gold) 0%, #fff7e0 25%, var(--pink) 55%, var(--gold) 80%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip:text;
+    -webkit-text-fill-color: transparent;
+    animation: sheen 5s linear infinite;
+    margin-bottom: 6px;
+  }
+  @keyframes sheen{ to{ background-position: 220% center; } }
+
+  .subline{
+    font-size: clamp(1rem, 2.4vw, 1.25rem);
+    color: var(--rose);
+    font-weight:400;
+    max-width: 560px;
+    margin: 6px auto 40px;
+    line-height:1.6;
+    opacity:0.95;
+  }
+  .subline b{ color: var(--cream); font-weight:600; }
+
+  /* ---------- card shell, used for quiz / gift / letter ---------- */
+  .card{
+    width:100%;
+    max-width: 560px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 28px;
+    padding: 40px 34px;
+    backdrop-filter: blur(14px);
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,0.55),
+      inset 0 1px 0 rgba(255,255,255,0.18);
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute; top:-2px; left:-2px; right:-2px; height:4px;
+    background: linear-gradient(90deg, var(--pink), var(--gold), var(--pink));
+    background-size: 200% auto;
+    animation: sheen 4s linear infinite;
+  }
+
+  /* ---------- quiz meta ---------- */
+  .meta-row{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom: 18px;
+    font-size: 0.82em;
+    letter-spacing: 1px;
+    text-transform:uppercase;
+    color: rgba(255,246,236,0.65);
+  }
+  .meta-row span.tag{
+    background: rgba(255,209,102,0.15);
+    border: 1px solid rgba(255,209,102,0.4);
+    color: var(--gold);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight:600;
+  }
+
+  .progress-wrap{
+    background: rgba(255,255,255,0.12);
+    border-radius: 20px;
+    height: 8px;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 30px;
+  }
+  .progress-bar{
+    height:100%; width:0%;
+    background: linear-gradient(90deg, var(--gold), var(--pink));
+    border-radius:20px;
+    transition: width 0.6s cubic-bezier(.4,0,.2,1);
+  }
+
+  .question{
+    font-family:'Playfair Display', serif;
+    font-size: clamp(1.25rem, 3vw, 1.7rem);
+    font-weight:700;
+    line-height:1.4;
+    margin-bottom: 30px;
+    min-height: 80px;
+    color: var(--cream);
+  }
+
+  .options{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  .opt-btn{
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: var(--cream);
+    font-family:'Poppins', sans-serif;
+    font-size: 0.98em;
+    font-weight:500;
+    padding: 16px 14px;
+    border-radius: 14px;
+    cursor:pointer;
+    transition: all 0.22s ease;
+    text-align:left;
+  }
+  .opt-btn:hover:not(:disabled){
+    background: rgba(255,255,255,0.14);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .opt-btn.correct{
+    background: linear-gradient(135deg, #3fbf76, #2a9d5a) !important;
+    border-color: #3fbf76 !important;
+    color:#fff;
+  }
+  .opt-btn.wrong{
+    background: linear-gradient(135deg, #c4435a, #8c2138) !important;
+    border-color: #c4435a !important;
+    color:#fff;
+  }
+  .opt-btn:disabled{ cursor:default; opacity:0.92; }
+
+  .feedback{
+    margin-top: 18px;
+    font-size: 1em;
+    min-height: 24px;
+    font-weight:600;
+    letter-spacing:0.3px;
+  }
+
+  /* ---------- gift stage ---------- */
+  .gift-stage{ display:none; }
+  .gift-card{
+    text-align:center;
+  }
+  .gift-box{
+    font-size: 5.5rem;
+    display:inline-block;
+    cursor:pointer;
+    animation: floaty 2.4s ease-in-out infinite, glow 2.6s ease-in-out infinite;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
+  }
+  @keyframes floaty{ 0%,100%{ transform: translateY(0) rotate(-2deg);} 50%{ transform: translateY(-14px) rotate(2deg);} }
+  @keyframes glow{ 0%,100%{ filter: drop-shadow(0 0 8px rgba(255,209,102,0.5)) drop-shadow(0 10px 20px rgba(0,0,0,0.4)); } 50%{ filter: drop-shadow(0 0 30px rgba(255,94,142,0.7)) drop-shadow(0 10px 20px rgba(0,0,0,0.4)); } }
+  .gift-title{
+    font-family:'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight:700;
+    margin: 22px 0 6px;
+  }
+  .gift-hint{
+    color: rgba(255,246,236,0.7);
+    font-size: 0.95em;
+  }
+
+  /* ---------- letter / surprise ---------- */
+  .surprise-box{ display:none; }
+  .score-pill{
+    display:inline-block;
+    background: linear-gradient(90deg, var(--gold), var(--pink));
+    color: var(--deep);
+    font-weight:700;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.95em;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 20px rgba(255,94,142,0.4);
+  }
+  .letter-heading{
+    font-family:'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight:700;
+    margin-bottom: 16px;
+    color: var(--cream);
+  }
+  .letter-body{
+    font-size: 1.04em;
+    line-height: 1.85;
+    color: rgba(255,246,236,0.92);
+    text-align:left;
+  }
+  .letter-body .sig{
+    display:block;
+    margin-top: 22px;
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size: 1.15em;
+    color: var(--gold);
+    text-align:right;
+  }
+  hr.div-line{
+    border:none;
+    height:1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    margin: 22px 0;
+  }
+
+  .btn-primary{
+    margin-top: 26px;
+    padding: 15px 36px;
+    font-size: 1em;
+    font-weight:600;
+    font-family:'Poppins', sans-serif;
+    border:none;
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--pink), var(--gold));
+    color: var(--deep);
+    cursor:pointer;
+    box-shadow: 0 10px 30px rgba(255,94,142,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing:0.3px;
+  }
+  .btn-primary:hover{ transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 36px rgba(255,209,102,0.5); }
+
+  /* ---------- footer ---------- */
+  .footer-note{
+    margin-top: 50px;
+    font-size: 0.8em;
+    color: rgba(255,246,236,0.4);
+    letter-spacing: 1px;
+  }
+
+  /* ---------- decor: balloons / hearts / confetti ---------- */
+  .balloon{
+    position: fixed; bottom: -160px;
+    width: 54px; height: 72px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: rise linear infinite;
+    opacity:0.8; z-index:1;
+    box-shadow: inset -8px -8px 14px rgba(0,0,0,0.18), inset 8px 8px 14px rgba(255,255,255,0.15);
+  }
+  @keyframes rise{
+    0%{ bottom:-160px; transform: translateX(0) rotate(0deg); }
+    100%{ bottom:115vh; transform: translateX(50px) rotate(12deg); }
+  }
+  .heart{
+    position: fixed; top: -50px;
+    color: var(--pink);
+    animation: fall linear infinite;
+    opacity:0.75; pointer-events:none; z-index:1;
+  }
+  @keyframes fall{
+    0%{ top:-50px; transform: translateX(0) rotate(0deg); opacity:0.9; }
+    100%{ top:115vh; transform: translateX(60px) rotate(360deg); opacity:0.15; }
+  }
+  .confetti{
+    position: fixed; top:-20px;
+    width:9px; height:16px;
+    opacity:0.9;
+    animation: confetti-fall linear infinite;
+    z-index:1;
+  }
+  @keyframes confetti-fall{
+    0%{ top:-20px; transform: rotate(0deg); }
+    100%{ top:115vh; transform: rotate(720deg); }
+  }
+
+  @media (max-width:480px){
+    .options{ grid-template-columns: 1fr; }
+    .card{ padding: 30px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<div class="stage">
+
+  <div class="eyebrow">A Little Birthday Experience</div>
+  <h1 class="name">Happy Birthday, Sakshi</h1>
+  <p class="subline">Before your surprise unlocks, let's see how well you know <b>your own birthday magic</b> — five quick questions stand between you and your gift. 🎁</p>
+
+  <!-- QUIZ CARD -->
+  <div class="card" id="gameCard">
+    <div class="meta-row">
+      <span>Birthday Quiz</span>
+      <span class="tag" id="qCounter">Question 1 / 5</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="question" id="questionText">Loading...</div>
+    <div class="options" id="optionsWrap"></div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <!-- GIFT CARD -->
+  <div class="card gift-stage gift-card" id="giftStage">
+    <div class="gift-box" id="giftBox" onclick="openGift()">🎁</div>
+    <div class="gift-title">Your quiz is complete</div>
+    <div class="gift-hint">Tap the gift box to unlock your surprise</div>
+  </div>
+
+  <!-- SURPRISE LETTER -->
+  <div class="card surprise-box" id="surpriseBox">
+    <div class="score-pill" id="scoreLine">Score</div>
+    <div class="letter-heading">A note, just for you 💌</div>
+    <hr class="div-line">
+    <div class="letter-body">
+      Dear Sakshi,<br><br>
+      On this beautiful day, I just want you to know how truly amazing, kind, and wonderful you are.
+      May this new year of your life bring you everything you've been dreaming of — success that feels earned,
+      love that feels easy, laughter that doesn't run out, and memories you'll treasure forever.
+      <br><br>
+      Thank you for being the kind of friend that makes ordinary days feel special. Here's to you, today and always.
+      <span class="sig">— With all my love, always.</span>
+    </div>
+    <button class="btn-primary" onclick="bigCelebration()">Celebrate Once More 🎉</button>
+  </div>
+
+  <div class="footer-note">MADE WITH LOVE • FOR SAKSHI'S BIRTHDAY</div>
+
+</div>
+
+<script>
+/* ---------------- QUIZ DATA ---------------- */
+const questions = [
+  {
+    q: "What is today, Sakshi?",
+    options: ["Just a regular Tuesday", "Your Birthday 🎂", "April Fools' Day", "World Cake Day"],
+    answer: 1
+  },
+  {
+    q: "On a scale of infinity, how loved are you today?",
+    options: ["A little bit", "Somewhat", "Infinitely ♾️", "Ask tomorrow"],
+    answer: 2
+  },
+  {
+    q: "What's the one rule for today?",
+    options: ["Smile non-stop 😄", "Skip the celebration", "Stay quiet", "Work as usual"],
+    answer: 0
+  },
+  {
+    q: "Say the magic phrase to move closer to your gift:",
+    options: ["Abracadabra", "Please and thank you", "Sakshi is amazing ✨", "Open Sesame"],
+    answer: 2
+  },
+  {
+    q: "Final question — are you ready for your surprise?",
+    options: ["Not yet", "Yes, absolutely 🎉", "Maybe later", "A little nervous"],
+    answer: 1
+  }
+];
+
+let current = 0;
+let score = 0;
+
+const questionText = document.getElementById('questionText');
+const optionsWrap = document.getElementById('optionsWrap');
+const feedback = document.getElementById('feedback');
+const progressBar = document.getElementById('progressBar');
+const qCounter = document.getElementById('qCounter');
+
+function loadQuestion(){
+  feedback.textContent = '';
+  const item = questions[current];
+  questionText.textContent = item.q;
+  qCounter.textContent = `Question ${current+1} / ${questions.length}`;
+  progressBar.style.width = (current/questions.length*100)+'%';
+  optionsWrap.innerHTML = '';
+  item.options.forEach((opt, idx)=>{
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = opt;
+    b.onclick = () => selectAnswer(idx, b);
+    optionsWrap.appendChild(b);
+  });
+}
+
+function selectAnswer(idx, btn){
+  const item = questions[current];
+  const allBtns = optionsWrap.querySelectorAll('.opt-btn');
+  allBtns.forEach(b=>b.disabled = true);
+
+  if(idx === item.answer){
+    btn.classList.add('correct');
+    feedback.style.color = '#6be3a0';
+    feedback.textContent = '✓ Correct — exactly right.';
+    score++;
+    miniConfetti();
+  } else {
+    btn.classList.add('wrong');
+    allBtns[item.answer].classList.add('correct');
+    feedback.style.color = '#ffb3c1';
+    feedback.textContent = '✗ Not quite — but you\'re still wonderful.';
+  }
+
+  setTimeout(()=>{
+    current++;
+    if(current < questions.length){
+      loadQuestion();
+    } else {
+      progressBar.style.width = '100%';
+      finishQuiz();
+    }
+  }, 1300);
+}
+
+function finishQuiz(){
+  document.getElementById('gameCard').style.display = 'none';
+  document.getElementById('giftStage').style.display = 'block';
+  launchConfettiBurst();
+}
+
+function openGift(){
+  document.getElementById('giftStage').style.display = 'none';
+  const sb = document.getElementById('surpriseBox');
+  document.getElementById('scoreLine').textContent =
+    `🏆 ${score} / ${questions.length} — A Perfect Birthday Score`;
+  sb.style.display = 'block';
+  bigCelebration();
+}
+
+function bigCelebration(){ launchConfettiBurst(); }
+
+loadQuestion();
+
+/* ---------------- DECOR ---------------- */
+const colors = ['#ff5e8e','#ffd166','#ff8aa8','#9d6bff','#6be3a0','#5ee0ff'];
+
+for(let i=0;i<12;i++){
+  const b = document.createElement('div');
+  b.className='balloon';
+  b.style.left = Math.random()*100+'vw';
+  b.style.background = colors[Math.floor(Math.random()*colors.length)];
+  b.style.animationDuration = (7+Math.random()*6)+'s';
+  b.style.animationDelay = (Math.random()*9)+'s';
+  document.body.appendChild(b);
+}
+
+for(let i=0;i<16;i++){
+  const h = document.createElement('div');
+  h.className='heart';
+  h.innerHTML = '❤';
+  h.style.left = Math.random()*100+'vw';
+  h.style.animationDuration = (6+Math.random()*6)+'s';
+  h.style.animationDelay = (Math.random()*7)+'s';
+  h.style.fontSize = (14+Math.random()*18)+'px';
+  document.body.appendChild(h);
+}
+
+function spawnConfetti(){
+  const c = document.createElement('div');
+  c.className='confetti';
+  c.style.left = Math.random()*100+'vw';
+  c.style.background = colors[Math.floor(Math.random()*colors.length)];
+  c.style.animationDuration = (4+Math.random()*4)+'s';
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(), 9000);
+}
+setInterval(spawnConfetti, 450);
+
+function launchConfettiBurst(){
+  for(let i=0;i<60;i++){ setTimeout(spawnConfetti, i*18); }
+}
+function miniConfetti(){
+  for(let i=0;i<18;i++){ setTimeout(spawnConfetti, i*15); }
+}
+</script>
+
+</body>
+</html>
